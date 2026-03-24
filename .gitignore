@@ -1,0 +1,64 @@
+# Environments
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.example
+
+# Dependencies
+node_modules/
+/hospital-portal/node_modules/
+/patient-portal/node_modules/
+/emr-frontend/node_modules/
+.pnp
+.pnp.js
+
+# Testing
+/coverage
+/.next/cache/
+
+# Production
+/dist/
+/build/
+/.next/
+/hospital-portal/dist/
+/emr-frontend/dist/
+/out/
+
+# Blockchain
+/blockchain/artifacts/
+/blockchain/cache/
+/blockchain/abis/
+*.abi
+*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+.pytest_cache/
+
+# Database / Storage
+*.db
+*.sqlite3
+*.sqlite3-journal
+/emr-backend/emr_data.db
+/emr-backend/contract_config.json
+hospital.db
+batch_*.json
+/gateway/batch_*.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
