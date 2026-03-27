@@ -394,6 +394,7 @@ cp .env.example .env
 
 ```bash
 cd blockchain
+python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python3 compile.py
 python3 deploy_contract.py

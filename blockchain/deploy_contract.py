@@ -7,9 +7,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # --- CONFIGURATION ---
-GANACHE_URL = os.getenv("GANACHE_URL", "http://127.0.0.1:7545")
-# The deployer's private key
-PRIVATE_KEY = os.getenv("DEPLOYER_PRIVATE_KEY")
+BLOCKCHAIN_URL = os.getenv("BLOCKCHAIN_URL", "http://127.0.0.1:7545")
+# The deployer's private key (from .env)
+PRIVATE_KEY = os.getenv("HOSPITAL_PRIVATE_KEY")
 # ---------------------
 
 def deploy():
@@ -18,11 +18,11 @@ def deploy():
         exit()
 
     # 1. Connect to Ganache
-    w3 = Web3(Web3.HTTPProvider(GANACHE_URL))
+    w3 = Web3(Web3.HTTPProvider(BLOCKCHAIN_URL))
     if not w3.is_connected():
-        print("❌ Connection Failed. Is Ganache Running?")
+        print(f"❌ Connection Failed. Is Ganache Running at {BLOCKCHAIN_URL}?")
         exit()
-    print(f"✅ Connected to Ganache: {GANACHE_URL}")
+    print(f"✅ Connected to Blockchain: {BLOCKCHAIN_URL}")
 
     # 2. Load Artifact
     artifact_path = os.path.join(os.path.dirname(__file__), "artifacts", "HealthRecord.json")
